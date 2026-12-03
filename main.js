@@ -146,6 +146,11 @@ const I18N = {
     'process.3.text': 'Роблю сайт або бота, показую проміжні версії й вношу правки, поки все не буде так, як треба.',
     'process.4.title': 'Запуск і підтримка',
     'process.4.text': "Публікую проєкт, допомагаю з доменом і хостингом, показую, як усім користуватися, і лишаюсь на зв'язку.",
+    'reviews.title': 'Відгуки',
+    'reviews.1.text': 'Олексій зробив нам класний сайт. Подав ідею, сам запропонував концепцію і ось «вуаля» сайт готовий. Працювати з Олексієм було легко, він завжди виходив на зв’язок, відповідав на всі питання і допомагав в разі необхідності. Рекомендую 😉',
+    'reviews.1.name': 'Руслана',
+    'reviews.1.role': 'Little Party Studio · повітряні кульки, Київ',
+    'reviews.1.note': '',
     'contact.label': 'Контакти',
     'contact.cta': 'Давайте зробимо *щось круте*',
     'contact.lead': 'Напишіть мені — обговоримо ваш проєкт і я підкажу, з чого почати.',
@@ -199,6 +204,11 @@ const I18N = {
     'process.3.text': 'I build the site or bot, share work-in-progress versions and make edits until everything is right.',
     'process.4.title': 'Launch & support',
     'process.4.text': 'I publish the project, help with the domain and hosting, show you how to use everything and stay in touch.',
+    'reviews.title': 'Reviews',
+    'reviews.1.text': 'Oleksii built us a great website. I shared the idea, he came up with the concept himself, and voilà, the site was ready. Working with Oleksii was easy: he was always in touch, answered every question and helped whenever we needed it. I recommend him 😉',
+    'reviews.1.name': 'Ruslana',
+    'reviews.1.role': 'Little Party Studio · balloon studio, Kyiv',
+    'reviews.1.note': 'Translated from Ukrainian',
     'contact.label': 'Contact',
     'contact.cta': "Let's make *something cool*",
     'contact.lead': "Message me — we'll talk about your project and I'll suggest where to start.",
@@ -543,6 +553,15 @@ function initScrollFx() {
         opacity: 1, ease: 'none', stagger: 0.1,
         scrollTrigger: { trigger: '.statement-text', start: 'top 80%', end: 'bottom 45%', scrub: 0.5 },
       });
+    }
+
+    // Відгук: картка піднімається, лапка «падає», текст і підпис проявляються
+    const review = $('.review');
+    if (review) {
+      gsap.timeline({ scrollTrigger: { trigger: review, start: 'top 82%', once: true } })
+        .from(review, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0)
+        .from('.review-mark', { yPercent: -60, opacity: 0, rotate: -12, duration: 1, ease: 'back.out(2)' }, 0.2)
+        .from(['.review-text', '.review-foot'], { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.12 }, 0.3);
     }
 
     // 3) Заголовки розділів з'являються по літерах

@@ -904,6 +904,57 @@ html:not(.fx) .process-line-fill { stroke-dashoffset: 0; }
 }
 
 /* =========================================================
+   4½. ВІДГУКИ
+   ========================================================= */
+.review {
+  position: relative;
+  margin: clamp(2.5rem, 6vh, 4rem) 0 0;
+  max-width: 62rem;
+  padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1.5rem, 4.5vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    rgba(10, 9, 16, 0.78);
+}
+.review-mark {
+  position: absolute; top: clamp(-2.6rem, -3vw, -1.8rem); left: clamp(1.25rem, 4vw, 3.5rem);
+  font-family: var(--font-display); font-weight: 900; line-height: 1;
+  font-size: clamp(6rem, 11vw, 9.5rem); color: var(--accent);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.review-text { margin: 0; }
+.review-text p {
+  font-size: clamp(1.15rem, 2vw, 1.75rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--fg);
+  text-wrap: pretty;
+}
+.review-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem;
+  margin-top: clamp(1.75rem, 4vh, 2.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line);
+}
+.review-avatar {
+  display: grid; place-items: center; flex: none;
+  width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--font-display); font-weight: 600; font-size: 1.2rem;
+}
+.review-who { display: flex; flex-direction: column; gap: 0.2rem; flex: 1 1 12rem; min-width: 0; } /* поруч з аватаром навіть на телефоні */
+.review-name { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.02em; }
+.review-role { color: var(--muted); text-transform: none; letter-spacing: 0.02em; }
+.review-link {
+  margin-left: auto; padding: 0.7rem 1.1rem; border: 1px solid var(--line); border-radius: 999px;
+  text-transform: none; color: var(--fg); transition: border-color 0.3s, color 0.3s;
+}
+.review-link:hover { border-color: var(--accent); color: var(--accent); }
+.review-note { margin-top: 1rem; color: var(--muted); text-transform: none; font-size: 0.68rem; }
+.review-note:empty { display: none; }
+@media (max-width: 600px) {
+  .review-foot { flex-wrap: wrap; }
+  .review-who { flex: 1 1 calc(100% - 4.25rem); } /* аватар + підпис в одному рядку, посилання — нижче */
+  .review-link { margin-left: 0; }
+}
+
+/* =========================================================
    5. КОНТАКТИ
    ========================================================= */
 .contact { padding-bottom: clamp(5rem, 14vh, 9rem); }
