@@ -186,7 +186,7 @@ function page(c, i) {
       <dl class="case-meta intro">
         <div><dt class="mono">${both(UI.role)}</dt><dd>${both(c.role)}</dd></div>
         <div><dt class="mono">${both(UI.year)}</dt><dd>${esc(c.year)}</dd></div>
-        <div><dt class="mono">${both(UI.format)}</dt><dd>${both(UI.formatVal)}</dd></div>
+        <div><dt class="mono">${both(UI.format)}</dt><dd>${both(c.format || UI.formatVal)}</dd></div>
         <div class="meta-stack"><dt class="mono">${both(UI.stack)}</dt><dd><ul class="tags">${c.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></dd></div>
       </dl>
     </section>

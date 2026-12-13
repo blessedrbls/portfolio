@@ -12,6 +12,7 @@ export const CASES = [
       en: 'A real client project for a balloon studio in Troieshchyna, Kyiv. Customers pick a ready-made set or build their own, see the price right away and place an order, and the request lands in the owner’s Telegram. The site took about a week to build.',
     },
     role: { uk: 'Концепція, дизайн, розробка', en: 'Concept, design, development' },
+    format: { uk: 'Реальний клієнт', en: 'Real client' }, // замість «Демо-проєкт для портфоліо»
     stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Workers', 'Telegram Bot API', 'Google Sheets', 'Cloudflare'],
     task: {
       uk: 'Студії потрібен сайт, де клієнт сам обирає набір кульок, одразу бачить ціну та залишає замовлення без довгого листування, а власниця отримує всі деталі заявки в одному місці й сама оновлює ціни.',
