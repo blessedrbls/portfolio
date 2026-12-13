@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Зимова крамниця — новорічні подарунки</title>
+<meta name="claude:search" content="Демо новорічного сайту-каталогу для невеликого магазину подарунків у Києві. Відвідувач обирає подарункові бокси, солодощі й декор, додає їх у кошик, обирає дату доставки і надсилає замовлення, яке приходить власнику в Telegram. Темно-зелений сніжний дизайн з червоними акцентами, як святкова вітрина інтернет-магазину.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pine:#0e3b2c;--pine2:#15503c;--red:#d62839;--gold:#f2b632;--bg:light-dark(#ffffff,#0b1f18);--ink:light-dark(#13201b,#eef5f1);--soft:light-dark(#eef5f1,#123227);--line:light-dark(#d5e3dc,#1f4a3a);--card:light-dark(#ffffff,#10291f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--red);color:#fff;text-align:center;font-weight:700;padding:9px 16px;font-size:14px}
+header{background:var(--pine);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{font-family:Unbounded;font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;text-decoration:none}
+nav{display:flex;gap:18px;margin-left:auto;font-weight:600}
+nav a{text-decoration:none;opacity:.9}
+.cartbtn{background:#fff;color:var(--pine);border:0;border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px;display:flex;gap:8px;align-items:center}
+.cartbtn b{background:var(--red);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
+@media(max-width:700px){nav{display:none}.cartbtn{margin-left:auto}}
+.hero{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:40px;padding-bottom:56px}
+.hero h1{font-size:clamp(32px,5.4vw,54px)}
+.hero p{font-size:18px;max-width:34em;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{background:var(--red);color:#fff;border:0;border-radius:14px;padding:14px 22px;font-weight:700;min-height:48px;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.6)}
+.count{display:flex;gap:10px;margin-top:26px}
+.count div{background:var(--pine2);border-radius:14px;padding:10px 14px;text-align:center}
+.count strong{display:block;font:700 26px Unbounded}
+.count span{font-size:13px;opacity:.85}
+.hero svg.art{width:100%;height:auto;max-height:440px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg.art{max-height:280px;order:-1}}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+section{padding:56px 0}
+.lead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.lead h2{font-size:clamp(26px,3.6vw,38px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.pic svg{width:62%;height:auto}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:17px}
+.body p{margin:0;font-size:14px;opacity:.8;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font:700 20px Unbounded}
+.add{background:var(--pine);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.add.on{background:var(--red)}
+.note{font-size:13px;opacity:.7;margin-top:14px}
+.steps{background:var(--soft)}
+.steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.steps li b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-family:Unbounded;margin-bottom:10px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dl div{border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.dl strong{display:block;font:700 18px Unbounded}
+.dl .late{opacity:.5;text-decoration:line-through}
+footer{background:var(--pine);color:#fff;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+/* drawer */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;display:none}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--bg);z-index:10;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.open .shade{display:block}.open .drawer{transform:none}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--pine);color:#fff}
+.dh button{background:transparent;border:0;color:#fff;font-size:28px;width:44px;height:44px}
+.db{padding:16px 20px;overflow-y:auto;flex:1}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item span{flex:1;font-weight:600}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font:700 20px Unbounded;margin:14px 0}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:6px 10px;min-height:44px;font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.chips button:disabled{opacity:.35;cursor:not-allowed}
+.ok{background:var(--soft);border-radius:16px;padding:16px}
+.ok pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var(--card);padding:12px;border-radius:12px;border:1px solid var(--line)}
+.empty{opacity:.7}
+</style>
+</head>
+<body>
+<div class="top" id="top">Замовлення з доставкою на 31 грудня приймаємо до 29 грудня включно</div>
+<header><div class="wrap">
+  <a class="logo" href="#catalog"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-4l3 5H7l3-5H6l4-6H7z" fill="#fff"/><rect x="11" y="20" width="2" height="3" fill="#f2b632"/></svg>Зимова крамниця</a>
+  <nav><a href="#catalog">Каталог</a><a href="#how">Як замовити</a><a href="#delivery">Доставка</a></nav>
+  <button class="cartbtn" id="openCart" type="button">Кошик <b id="cnt">0</b></button>
+</div></header>
+
+<div class="hero">
+  <div class="snow" id="snow"></div>
+  <div class="wrap">
+    <div>
+      <h1>Новорічні подарунки з доставкою по Києву</h1>
+      <p>Подарункові бокси, пряники та декор ручної роботи. Оберіть у каталозі, вкажіть дату, і ми привеземо подарунок вчасно.</p>
+      <div class="cta"><a class="btn" href="#catalog">Обрати подарунок</a><a class="btn ghost" href="#delivery">Дати доставки</a></div>
+      <div class="count" aria-label="До Нового року"><div><strong id="d">0</strong><span>днів</span></div><div><strong id="h">0</strong><span>годин</span></div><div><strong id="m">0</strong><span>хвилин</span></div></div>
+    </div>
+    <svg class="art" viewBox="0 0 400 340" role="img" aria-label="Ялинка і подарунки">
+      <circle cx="200" cy="170" r="150" fill="#15503c"/>
+      <path d="M200 30l70 95h-35l55 75h-40l50 70H100l50-70h-40l55-75h-35z" fill="#2f8a5c"/>
+      <path d="M200 30l70 95h-35l55 75h-40l50 70H200z" fill="#277a50"/>
+      <rect x="188" y="270" width="24" height="26" fill="#7a4b2a"/>
+      <path d="M200 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#f2b632"/>
+      <g fill="#d62839"><circle cx="175" cy="110" r="7"/><circle cx="232" cy="160" r="8"/><circle cx="160" cy="205" r="8"/><circle cx="250" cy="235" r="8"/></g>
+      <g fill="#f2b632"><circle cx="215" cy="100" r="6"/><circle cx="180" cy="165" r="7"/><circle cx="215" cy="215" r="7"/><circle cx="140" cy="250" r="6"/></g>
+      <path d="M150 140q50 20 105 0M135 190q65 26 135 0M120 245q80 26 160 0" stroke="#f2b632" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+      <rect x="60" y="250" width="80" height="62" rx="6" fill="#d62839"/><rect x="94" y="250" width="12" height="62" fill="#f2b632"/><rect x="55" y="240" width="90" height="16" rx="4" fill="#b81f2f"/><path d="M100 240c-20-22-36-6-20 2M100 240c20-22 36-6 20 2" stroke="#f2b632" stroke-width="6" fill="none"/>
+      <rect x="270" y="268" width="66" height="46" rx="6" fill="#fff"/><rect x="298" y="268" width="10" height="46" fill="#d62839"/><rect x="266" y="260" width="74" height="13" rx="4" fill="#eef5f1"/>
+      <rect x="225" y="290" width="44" height="26" rx="5" fill="#f2b632"/><rect x="243" y="290" width="8" height="26" fill="#0e3b2c"/>
+    </svg>
+  </div>
+</div>
+
+<section id="catalog"><div class="wrap">
+  <div class="lead"><h2>Новорічний каталог</h2><div class="tabs" id="tabs"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Товари і ціни на цьому демо вигадані для прикладу.</p>
+</div></section>
+
+<section class="steps" id="how"><div class="wrap">
+  <div class="lead"><h2>Як замовити</h2></div>
+  <ol>
+    <li><b>1</b><h3>Оберіть подарунок</h3><p>Додайте в кошик бокс, солодощі чи декор, можна кілька.</p></li>
+    <li><b>2</b><h3>Вкажіть дату</h3><p>Оберіть день доставки або самовивіз до 31 грудня.</p></li>
+    <li><b>3</b><h3>Ми підтвердимо</h3><p>Замовлення одразу приходить нам у Telegram, ми передзвонимо протягом 15 хвилин.</p></li>
+  </ol>
+</div></section>
+
+<section id="delivery"><div class="wrap">
+  <div class="lead"><h2>Доставка до свят</h2></div>
+  <div class="dl" id="dl"></div>
+  <p class="note">Доставка по Києву 150 грн, від 2000 грн безкоштовно. Самовивіз щодня з 10:00 до 20:00.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div><strong>Зимова крамниця</strong><br>Демо-сайт новорічного магазину</div>
+  <div>Хочете такий сайт для свого магазину? <a href="https://blessedrbls.github.io/portfolio/">blessedrbls.github.io/portfolio</a></div>
+</div></footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Кошик">
+  <div class="dh"><h3>Ваше замовлення</h3><button type="button" id="closeCart" aria-label="Закрити">×</button></div>
+  <div class="db" id="db"></div>
+</aside>
+
+<script>
+{
+const svg={
+box:c=>`<svg viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="50" rx="6" fill="${c}"/><rect x="10" y="30" width="80" height="16" rx="4" fill="${c}" opacity=".85"/><rect x="45" y="30" width="10" height="60" fill="#f2b632"/><path d="M50 30c-16-20-30-4-14 2M50 30c16-20 30-4 14 2" stroke="#f2b632" stroke-width="6" fill="none"/></svg>`,
+ginger:()=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="24" r="14" fill="#b86b32"/><path d="M30 44h40l14 12-8 8-8-6v34H58l-8-14-8 14H34V58l-8 6-8-8z" fill="#b86b32"/><path d="M38 50h24M40 70h20" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="45" cy="22" r="2" fill="#fff"/><circle cx="55" cy="22" r="2" fill="#fff"/><path d="M44 29q6 4 12 0" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+wreath:()=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="32" fill="none" stroke="#2f8a5c" stroke-width="16"/><circle cx="50" cy="52" r="32" fill="none" stroke="#1f6b45" stroke-width="5" stroke-dasharray="4 9"/><g fill="#d62839"><circle cx="30" cy="34" r="5"/><circle cx="72" cy="40" r="5"/><circle cx="66" cy="76" r="5"/><circle cx="28" cy="70" r="5"/></g><path d="M50 18l-10 10 10 6 10-6z" fill="#d62839"/></svg>`,
+candle:()=>`<svg viewBox="0 0 100 100"><rect x="30" y="40" width="40" height="50" rx="6" fill="#f2b632"/><rect x="30" y="40" width="40" height="10" fill="#e09d1b"/><path d="M50 14c8 10 8 18 0 22-8-4-8-12 0-22z" fill="#d62839"/><rect x="48" y="34" width="4" height="8" fill="#333"/></svg>`,
+macaron:()=>`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="36" rx="34" ry="14" fill="#f4a6b8"/><rect x="18" y="42" width="64" height="10" rx="5" fill="#fff"/><ellipse cx="50" cy="60" rx="34" ry="14" fill="#f4a6b8"/><ellipse cx="50" cy="78" rx="30" ry="9" fill="#a7d8c4" opacity=".9"/></svg>`,
+berry:()=>`<svg viewBox="0 0 100 100"><path d="M50 30c22 0 30 14 26 30S58 92 50 92 28 76 24 60s4-30 26-30z" fill="#d62839"/><path d="M24 54c8-12 44-12 52 0v-6c0-14-14-18-26-18S24 34 24 48z" fill="#4a2717"/><path d="M40 22l10 10 10-10M50 32V16" stroke="#2f8a5c" stroke-width="6" stroke-linecap="round"/><g fill="#f2b632"><circle cx="40" cy="66" r="2"/><circle cx="58" cy="72" r="2"/><circle cx="50" cy="80" r="2"/></g></svg>`,
+toy:()=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="58" r="30" fill="#d62839"/><path d="M22 52q28 12 56 0M22 64q28 12 56 0" stroke="#f2b632" stroke-width="4" fill="none"/><rect x="42" y="20" width="16" height="10" rx="2" fill="#f2b632"/><path d="M50 20q-6-10 0-12 6 2 0 12" stroke="#f2b632" stroke-width="3" fill="none"/></svg>`
+};
+const items=[
+{id:1,cat:'Бокси',n:'Бокс «Затишний вечір»',d:'Чай, мед, свічка, пряник і листівка',p:1290,i:svg.box('#d62839'),bg:'#fde5e8',t:'Хіт'},
+{id:2,cat:'Бокси',n:'Бокс «Для колег»',d:'Набір з 5 міні-боксів з вашим логотипом',p:2450,i:svg.box('#15503c'),bg:'#dff1e8',t:'Корпоративним'},
+{id:3,cat:'Солодощі',n:'Пряники «Різдво», 6 шт',d:'Ручний розпис, кожен в упаковці',p:540,i:svg.ginger(),bg:'#f7e8da'},
+{id:4,cat:'Солодощі',n:'Макарон, 12 шт',d:'Мандарин, глінтвейн, вишня, фісташка',p:690,i:svg.macaron(),bg:'#fdeef2'},
+{id:5,cat:'Солодощі',n:'Полуниця в шоколаді',d:'9 ягід з новорічним декором',p:790,i:svg.berry(),bg:'#fbe3e3',t:'Новинка'},
+{id:6,cat:'Декор',n:'Різдвяний вінок',d:'Жива ялиця, шишки, червоні ягоди',p:950,i:svg.wreath(),bg:'#e3f2ea'},
+{id:7,cat:'Декор',n:'Свічка «Мандарин»',d:'Соєвий віск, 30 годин горіння',p:390,i:svg.candle(),bg:'#fff3d6'},
+{id:8,cat:'Декор',n:'Ялинкові іграшки, 4 шт',d:'Скло, ручний розпис, подарункова коробка',p:860,i:svg.toy(),bg:'#fde5e8'}
+];
+const cats=['Усе',...new Set(items.map(x=>x.cat))];
+let cat='Усе',cart={},date='',way='Доставка';
+const $=s=>document.querySelector(s);
+const money=v=>v.toLocaleString('uk-UA')+' грн';
+function tabs(){ $('#tabs').innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('') }
+function grid(){
+ $('#grid').innerHTML=items.filter(x=>cat==='Усе'||x.cat===cat).map(x=>`<article class="card"><div class="pic" style="background:${x.bg}">${x.t?`<span class="tag">${x.t}</span>`:''}${x.i}</div><div class="body"><h3>${x.n}</h3><p>${x.d}</p><div class="row"><span class="price">${money(x.p)}</span><button type="button" class="add${cart[x.id]?' on':''}" data-id="${x.id}">${cart[x.id]?'У кошику':'В кошик'}</button></div></div></article>`).join('')
+}
+function count(){ $('#cnt').textContent=Object.values(cart).reduce((a,b)=>a+b,0) }
+function days(){
+ const out=[],now=new Date();
+ for(let k=0;k<20;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k);if(d.getMonth()!==11)break;out.push(d)}
+ return out
+}
+function sum(){ return items.reduce((a,x)=>a+(cart[x.id]||0)*x.p,0) }
+function drawer(){
+ const list=items.filter(x=>cart[x.id]);
+ if(!list.length){$('#db').innerHTML='<p class="empty">Кошик поки порожній. Додайте подарунок з каталогу.</p>';return}
+ const s=sum(),ship=way==='Доставка'&&s<2000?150:0;
+ $('#db').innerHTML=list.map(x=>`<div class="item"><span>${x.n}</span><div class="qty"><button type="button" data-q="-1" data-id="${x.id}" aria-label="Менше">−</button><b>${cart[x.id]}</b><button type="button" data-q="1" data-id="${x.id}" aria-label="Більше">+</button></div></div>`).join('')+
+ `<div class="total"><span>Разом</span><span>${money(s+ship)}</span></div>${ship?'<p class="note">Включно з доставкою 150 грн</p>':''}
+ <form id="f"><label>Ваше ім'я<input id="nm" required autocomplete="name"></label><label>Телефон<input id="ph" type="tel" required placeholder="+380" autocomplete="tel"></label>
+ <label>Як з вами зв'язатися<select id="cw"><option>Telegram</option><option>Viber</option><option>Дзвінок</option></select></label>
+ <div><b style="font-size:14px">Дата</b><div class="chips" id="chips">${days().map(d=>{const v=d.toLocaleDateString('uk-UA',{day:'numeric',month:'long'}),late=d.getDate()===31&&way==='Доставка'&&new Date().getDate()>29;return `<button type="button" data-d="${v}" aria-pressed="${date===v}" ${late?'disabled':''}>${d.toLocaleDateString('uk-UA',{weekday:'short'})}, ${d.getDate()}</button>`}).join('')}</div></div>
+ <label>Отримання<select id="wy"><option ${way==='Доставка'?'selected':''}>Доставка</option><option ${way==='Самовивіз'?'selected':''}>Самовивіз</option></select></label>
+ ${way==='Доставка'?'<label>Адреса<input id="ad" required autocomplete="street-address"></label>':''}
+ <label>Побажання або текст листівки<textarea id="cm" rows="2"></textarea></label>
+ <button class="btn" type="submit">Надіслати замовлення</button></form>`
+}
+function done(){
+ const list=items.filter(x=>cart[x.id]);
+ const txt=`🎄 Нове замовлення\n${list.map(x=>`${x.n} × ${cart[x.id]}`).join('\n')}\nСума: ${money(sum())}\nІм'я: ${$('#nm').value}\nТелефон: ${$('#ph').value} (${$('#cw').value})\nДата: ${date||'не обрано'}\n${way}${$('#ad')?': '+$('#ad').value:''}\nКоментар: ${$('#cm').value||'—'}`;
+ $('#db').innerHTML=`<div class="ok"><h3>Дякуємо! Замовлення прийнято</h3><p>Ми зв'яжемося з вами протягом 15 хвилин. Ось так це повідомлення бачить власник магазину в Telegram:</p><pre></pre><p class="note">Це демо: на справжньому сайті повідомлення надходить у Telegram миттєво.</p></div>`;
+ $('#db pre').textContent=txt; cart={};count();grid()
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.c){cat=t.dataset.c;tabs();grid()}
+ else if(t.classList.contains('add')){const id=t.dataset.id;cart[id]=cart[id]?cart[id]:1;count();grid()}
+ else if(t.dataset.q){const id=t.dataset.id;cart[id]=(cart[id]||0)+ +t.dataset.q;if(cart[id]<=0)delete cart[id];count();grid();drawer()}
+ else if(t.dataset.d){date=t.dataset.d;document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+});
+document.addEventListener('change',e=>{if(e.target.id==='wy'){way=e.target.value;drawer()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(!date){$('#chips').scrollIntoView({block:'center'});$('#chips button:not(:disabled)')?.focus();return}done()});
+const open=()=>{drawer();document.body.classList.add('open');$('#closeCart').focus()},close=()=>document.body.classList.remove('open');
+$('#openCart').onclick=open;$('#closeCart').onclick=close;$('#shade').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+function tick(){const n=new Date(),ny=new Date(n.getFullYear()+(n.getMonth()===0&&n.getDate()<2?0:1),0,1),ms=Math.max(0,ny-n);$('#d').textContent=Math.floor(ms/864e5);$('#h').textContent=Math.floor(ms/36e5)%24;$('#m').textContent=Math.floor(ms/6e4)%60}
+tick();setInterval(tick,30000);
+$('#dl').innerHTML=[['до 22 грудня','Доставка будь-якого дня'],['до 27 грудня','Корпоративні замовлення'],['до 29 грудня','Доставка на 31 грудня'],['31 грудня','Лише самовивіз до 16:00']].map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
+$('#snow').innerHTML=Array.from({length:40},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s;width:${3+Math.random()*5}px;height:${3+Math.random()*5}px"></i>`).join('');
+tabs();grid();count();
+}
+</script>
+</body>
+</html>
