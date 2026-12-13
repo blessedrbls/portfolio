@@ -1,10 +1,70 @@
 // Дані сторінок-кейсів. Після змін: node tools/build-cases.mjs
-// Кожен текст — { uk, en }. Метрик не вигадуємо: проєкти демонстраційні.
+// Кожен текст — { uk, en }. Метрик не вигадуємо: little-party — реальний клієнт, решта проєктів демонстраційні.
 
 export const CASES = [
   {
-    slug: 'coffee-miniapp',
+    slug: 'little-party',
     project: 0, // індекс у PROJECTS (main.js) — звідти обкладинка, колір, посилання
+    year: '2026',
+    title: { uk: 'Сайт студії повітряних кульок Little Party', en: 'Little Party balloon studio website' },
+    lead: {
+      uk: 'Реальний проєкт для студії повітряних кульок на Троєщині (Київ). Клієнт сам обирає готовий набір або збирає свій, одразу бачить ціну й залишає замовлення, а заявка приходить власниці в Telegram. Сайт зроблено приблизно за тиждень.',
+      en: 'A real client project for a balloon studio in Troieshchyna, Kyiv. Customers pick a ready-made set or build their own, see the price right away and place an order, and the request lands in the owner’s Telegram. The site took about a week to build.',
+    },
+    role: { uk: 'Концепція, дизайн, розробка', en: 'Concept, design, development' },
+    stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Workers', 'Telegram Bot API', 'Google Sheets', 'Cloudflare'],
+    task: {
+      uk: 'Студії потрібен сайт, де клієнт сам обирає набір кульок, одразу бачить ціну та залишає замовлення без довгого листування, а власниця отримує всі деталі заявки в одному місці й сама оновлює ціни.',
+      en: 'The studio needs a site where customers choose a balloon set themselves, see the price right away and order without long back-and-forth, while the owner gets every order detail in one place and updates prices herself.',
+    },
+    flow: [
+      { uk: 'Клієнт гортає 90 готових наборів за розділами: на 1 рік, на виписку, для дівчаток, гендер-паті та інші.', en: 'The customer browses 90 ready-made sets by section: first birthday, newborn, for girls, gender reveal and more.' },
+      { uk: 'Замовляє набір як на фото або натискає «Зібрати схожий» і змінює його в конструкторі.', en: 'They order a set as shown or tap “Build a similar one” and adjust it in the builder.' },
+      { uk: 'У конструкторі обирає кульки, кольори, написи, фігури й цифри, а сума рахується одразу.', en: 'In the builder they pick balloons, colours, inscriptions, figures and numbers, and the total updates instantly.' },
+      { uk: 'Вказує дату й час, доставку чи самовивіз і зручний спосіб зв’язку, а заявка приходить власниці в Telegram.', en: 'They choose a date and time, delivery or pickup and how to be contacted, and the order arrives in the owner’s Telegram.' },
+    ],
+    features: [
+      { title: { uk: 'Для клієнта', en: 'For customers' }, items: [
+        { uk: 'Каталог із фото, фільтри за приводом і кнопки «Замовити» та «Зібрати схожий»', en: 'A photo catalogue with filters by occasion and “Order” / “Build a similar one” buttons' },
+        { uk: 'Конструктор: латекс, фольга, бабли, фігури, цифри й написи з підрахунком ціни', en: 'A builder for latex, foil, bubbles, figures, numbers and inscriptions with a live price' },
+        { uk: 'Вибір дня на 30 днів уперед і часу, доставка по району, за його межі або самовивіз', en: 'Pick a day up to 30 days ahead and a time; local delivery, wider delivery or pickup' },
+        { uk: 'Зв’язок як зручно: дзвінок, Telegram або Viber', en: 'Contact the way they like: a call, Telegram or Viber' },
+      ] },
+      { title: { uk: 'Для власниці', en: 'For the owner' }, items: [
+        { uk: 'Заявки з усіма деталями одразу в Telegram', en: 'Orders with every detail straight to Telegram' },
+        { uk: 'Ціни й набори змінюються в Google Таблиці, без програміста', en: 'Prices and sets are edited in a Google Sheet, no developer needed' },
+        { uk: 'Нові набори й фігури додаються прямо через Telegram-бота', en: 'New sets and figures are added right from a Telegram bot' },
+      ] },
+    ],
+    details: [
+      { title: { uk: 'Заявки через Cloudflare Worker', en: 'Orders through a Cloudflare Worker' },
+        text: { uk: 'Форма надсилає замовлення на невеликий сервер на Cloudflare Workers, а він пересилає його в Telegram. Токен бота не потрапляє в код сайту.', en: 'The form sends the order to a small Cloudflare Workers server, which forwards it to Telegram. The bot token never appears in the site’s code.' } },
+      { title: { uk: 'Захист від спаму і збоїв', en: 'Spam and failure protection' },
+        text: { uk: 'Приховане поле-пастка відсіює ботів. Якщо заявка не відправилась, її текст копіюється, щоб клієнт надіслав його в месенджер і замовлення не загубилось.', en: 'A hidden trap field filters out bots. If an order fails to send, its text is copied so the customer can send it in a messenger and nothing gets lost.' } },
+      { title: { uk: 'Власний домен', en: 'Own domain' },
+        text: { uk: 'Сайт працює на домені littleparty.com.ua через Cloudflare.', en: 'The site runs on littleparty.com.ua through Cloudflare.' } },
+    ],
+    benefits: [
+      { uk: 'Клієнт сам збирає набір і бачить ціну, без довгого листування', en: 'Customers build a set and see the price themselves, without long chats' },
+      { uk: 'Усі деталі замовлення приходять власниці в одному повідомленні', en: 'The owner gets every order detail in a single message' },
+      { uk: 'Ціни й асортимент оновлюються без розробника', en: 'Prices and range are updated without a developer' },
+    ],
+    gallery: [
+      { layout: 'wide', items: [
+        ['desktop-top', { uk: 'Перший екран', en: 'First screen' }],
+        ['desktop-sets', { uk: 'Каталог готових наборів', en: 'Ready-made sets catalogue' }],
+        ['desktop-builder', { uk: 'Конструктор з підрахунком ціни', en: 'Builder with a live price' }],
+      ] },
+      { layout: 'phones', items: [
+        ['mobile-top', { uk: 'Перший екран на телефоні', en: 'First screen on a phone' }],
+        ['mobile-builder', { uk: 'Конструктор на телефоні', en: 'Builder on a phone' }],
+      ] },
+    ],
+  },
+
+  {
+    slug: 'coffee-miniapp',
+    project: 1,
     year: '2026',
     title: { uk: "Telegram Mini App для кав'ярні", en: 'Coffee shop Telegram Mini App' },
     lead: {
@@ -63,7 +123,7 @@ export const CASES = [
 
   {
     slug: 'booking-bot',
-    project: 1,
+    project: 2,
     year: '2026',
     title: { uk: 'Бот онлайн-запису в барбершоп', en: 'Barbershop booking bot' },
     lead: {
@@ -127,7 +187,7 @@ export const CASES = [
 
   {
     slug: 'barbershop-site',
-    project: 2,
+    project: 3,
     year: '2026',
     title: { uk: 'Сайт барбершопу', en: 'Barbershop website' },
     lead: {
@@ -186,7 +246,7 @@ export const CASES = [
 
   {
     slug: 'landing-course',
-    project: 3,
+    project: 4,
     year: '2026',
     title: { uk: 'Лендінг онлайн-курсу', en: 'Online course landing page' },
     lead: {
@@ -246,7 +306,7 @@ export const CASES = [
 
   {
     slug: 'shop-bot',
-    project: 4,
+    project: 5,
     year: '2026',
     title: { uk: 'Бот-магазин', en: 'Telegram shop bot' },
     lead: {

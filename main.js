@@ -15,6 +15,22 @@
 //   tint:  колір, у який забарвлюється сфера при наведенні на картку; pulse: true — сфера «пульсує»
 const PROJECTS = [
   {
+    kind: 'site',
+    motif: 'bag',
+    image: 'images/little-party.webp', // сайт тільки українською, тому окремий imageUk не потрібен
+    case: 'work/little-party/', // сторінка-кейс (генерується tools/build-cases.mjs)
+    tint: '#c654d6',
+    type: { uk: 'Сайт · клієнт', en: 'Website · client' },
+    title: { uk: 'Сайт студії повітряних кульок', en: 'Balloon studio website' },
+    desc: {
+      uk: 'Реальний проєкт для Little Party Studio: каталог із 90 наборів, конструктор з підрахунком ціни, заявки одразу в Telegram.',
+      en: 'A real client project for Little Party Studio: a catalogue of 90 sets, a builder with a live price, orders straight to Telegram.',
+    },
+    tags: ['HTML/CSS/JS', 'Cloudflare Workers', 'Google Sheets', 'Telegram'],
+    demo: 'https://littleparty.com.ua/',
+    code: null,
+  },
+  {
     kind: 'miniapp',
     motif: 'cup',
     image: 'images/coffee-miniapp.webp',
