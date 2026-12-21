@@ -54,7 +54,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;900&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;900&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 
-  <link rel="stylesheet" href="style.css?v=64">
+  <link rel="stylesheet" href="style.css?v=66">
 
   <!-- Three.js як ES-модуль (фіксована версія) -->
   <script type="importmap">
@@ -66,7 +66,7 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script type="module" src="main.js?v=65"></script>
+  <script type="module" src="main.js?v=66"></script>
   <!-- Статистика відвідувань (GoatCounter: без cookie, ~3 КБ). Кліки рахуються через data-goatcounter-click -->
   <script data-goatcounter="https://blessedrbls.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -102,6 +102,7 @@
     <nav class="nav" aria-label="Main">
       <ul>
         <li><a href="#services" data-magnetic="0.3"><span class="magnetic-inner" data-i18n="nav.services">Послуги</span></a></li>
+        <li><a href="#try" data-magnetic="0.3"><span class="magnetic-inner" data-i18n="nav.try">Спробувати</span></a></li>
         <li><a href="#work" data-magnetic="0.3"><span class="magnetic-inner" data-i18n="nav.work">Роботи</span></a></li>
         <li><a href="#process" data-magnetic="0.3"><span class="magnetic-inner" data-i18n="nav.process">Процес</span></a></li>
         <li><a href="#contact" data-magnetic="0.3"><span class="magnetic-inner" data-i18n="nav.contact">Контакти</span></a></li>
@@ -129,7 +130,7 @@
             <span>—</span>
             <span data-i18n="hero.role">веб-розробник</span>
           </span>
-          <span class="mono hero-year">(©2026)</span>
+          <span class="mono hero-year">(©<span data-year>2026</span>)</span>
         </div>
 
         <h1 class="hero-title" data-split data-i18n="hero.title">Сайти та *Telegram-боти* для бізнесу</h1>
@@ -137,12 +138,15 @@
         <div class="hero-bottom">
           <p class="hero-lead hero-reveal" data-i18n="hero.lead">Швидкі сайти, лендінги, боти та Mini Apps, які приводять клієнтів і економлять ваш час.</p>
 
-          <a class="btn btn-accent hero-reveal" href="#contact" data-magnetic="0.4">
-            <span class="magnetic-inner">
-              <span data-i18n="hero.cta">Обговорити проєкт</span>
-              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M19 5H8M19 5v11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-          </a>
+          <div class="hero-ctas hero-reveal">
+            <a class="hero-try" href="#try" data-i18n="hero.try">Приміряти на свій бізнес</a>
+            <a class="btn btn-accent" href="#contact" data-magnetic="0.4">
+              <span class="magnetic-inner">
+                <span data-i18n="hero.cta">Обговорити проєкт</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M19 5H8M19 5v11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
 
         <div class="hero-meta hero-reveal">
@@ -167,6 +171,7 @@
 
       <div class="services-grid">
         <article class="service-card" data-tilt>
+          <div class="service-top">
           <span class="service-num mono">01</span>
           <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <rect x="5" y="8" width="38" height="28" rx="4"/>
@@ -178,12 +183,14 @@
             <rect x="28" y="20" width="10" height="10" rx="2"/>
             <path d="M18 43h12M24 36v7"/>
           </svg>
+          </div>
           <h3 class="service-title" data-i18n="services.1.title">Сайти та лендінги</h3>
           <p class="service-text" data-i18n="services.1.text">Швидкі адаптивні сайти й лендінги, які гарно виглядають на будь-якому екрані й перетворюють відвідувачів на заявки.</p>
           <p class="service-tags mono" data-i18n="services.1.tags">Лендінги · Сайти-візитки · Онлайн-запис</p>
         </article>
 
         <article class="service-card" data-tilt>
+          <div class="service-top">
           <span class="service-num mono">02</span>
           <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M8 14a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H22l-8 7v-7h-1a5 5 0 0 1-5-5z"/>
@@ -193,12 +200,14 @@
             <path d="M24 9V5"/>
             <circle cx="24" cy="3.8" r="1.3"/>
           </svg>
+          </div>
           <h3 class="service-title" data-i18n="services.2.title">Telegram-боти</h3>
           <p class="service-text" data-i18n="services.2.text">Боти для запису, продажів і підтримки: приймають замовлення й відповідають клієнтам 24/7, поки ви займаєтесь справами.</p>
           <p class="service-tags mono" data-i18n="services.2.tags">Запис · Магазини · Адмін-панелі</p>
         </article>
 
         <article class="service-card" data-tilt>
+          <div class="service-top">
           <span class="service-num mono">03</span>
           <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <rect x="13" y="4" width="22" height="40" rx="5"/>
@@ -209,6 +218,7 @@
             <rect x="25" y="21" width="6" height="6" rx="1.5"/>
             <rect x="17" y="33" width="14" height="5" rx="2.5" fill="currentColor" stroke="none"/>
           </svg>
+          </div>
           <h3 class="service-title" data-i18n="services.3.title">Telegram Mini Apps</h3>
           <p class="service-text" data-i18n="services.3.text">Повноцінні застосунки всередині Telegram: каталог, кошик і замовлення без встановлення окремої програми.</p>
           <p class="service-tags mono" data-i18n="services.3.tags">Меню · Кошик · Замовлення</p>
@@ -216,11 +226,45 @@
       </div>
     </section>
 
+    <!-- ============ 2½. ПРИМІРЯЙТЕ НА СВІЙ БІЗНЕС (живий стенд, логіка — tryit.js) ============ -->
+    <section class="section try" id="try" aria-labelledby="try-title">
+      <p class="section-index mono">02</p>
+      <h2 class="section-title" id="try-title" data-split data-skew data-i18n="try.title">Приміряйте на себе</h2>
+      <p class="try-lead" data-i18n="try.lead">Впишіть назву свого бізнесу, зробіть замовлення на сайті й прийміть його в Telegram.</p>
+
+      <div class="try-form">
+        <label class="try-label" for="try-name" data-i18n="try.label">Мій бізнес називається</label>
+        <input class="try-input" id="try-name" type="text" maxlength="24" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Зерно">
+        <div class="try-chips" role="group" aria-label="Тип бізнесу" data-i18n-label="try.kind"></div>
+      </div>
+
+      <div class="try-stage">
+        <div class="try-browser" role="group" aria-label="Сайт вашого бізнесу" data-i18n-label="try.site">
+          <div class="try-bar" aria-hidden="true"><i></i><i></i><i></i><span class="try-url mono"></span></div>
+          <div class="try-screen"></div>
+        </div>
+        <div class="try-phone" role="group" aria-label="Telegram власника" data-i18n-label="try.phone">
+          <div class="try-head"><span class="try-ava" aria-hidden="true"></span><span class="try-id"><b class="try-peer"></b><span class="try-role"></span></span></div>
+          <div class="try-chat" role="log" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="try-foot">
+        <ol class="try-steps">
+          <li data-i18n="try.1">Клієнт замовляє на сайті</li>
+          <li data-i18n="try.2">Ви приймаєте в Telegram</li>
+          <li data-i18n="try.3">Клієнт бачить відповідь</li>
+        </ol>
+        <a class="btn btn-accent try-cta" href="https://t.me/nonelyyo" target="_blank" rel="noopener"><span class="magnetic-inner"><span class="try-cta-text" data-i18n="try.cta">Хочу таке для себе</span></span></a>
+      </div>
+      <p class="try-note" data-i18n="try.note">Це демо: назва й замовлення нікуди не надсилаються.</p>
+    </section>
+
     <!-- ============ 3. РОБОТИ (картки генеруються з масиву PROJECTS у main.js) ============ -->
     <section class="section work" id="work" aria-labelledby="work-title">
       <div class="work-head">
         <div>
-          <p class="section-index mono">02</p>
+          <p class="section-index mono">03</p>
           <h2 class="section-title" id="work-title" data-split data-skew data-i18n="work.title">Роботи</h2>
         </div>
         <div class="work-controls">
@@ -243,7 +287,7 @@
 
     <!-- ============ 4. ЯК Я ПРАЦЮЮ ============ -->
     <section class="section process" id="process" aria-labelledby="process-title">
-      <p class="section-index mono">03</p>
+      <p class="section-index mono">04</p>
       <h2 class="section-title" id="process-title" data-split data-skew data-i18n="process.title">Як я працюю</h2>
 
       <div class="process-body">
@@ -259,7 +303,7 @@
             <span class="process-dot mono" aria-hidden="true">01</span>
             <div class="process-content">
               <h3 class="process-step-title" data-i18n="process.1.title">Обговорюємо задачу</h3>
-              <p class="process-step-text" data-i18n="process.1.text">Коротко созвонюємось або пишемо в Telegram: цілі, аудиторія, приклади, бюджет і терміни.</p>
+              <p class="process-step-text" data-i18n="process.1.text">Коротко зідзвонюємось або пишемо в Telegram: цілі, аудиторія, приклади, бюджет і терміни.</p>
             </div>
           </li>
           <li class="process-step">
@@ -289,7 +333,7 @@
 
     <!-- ============ 4½. ВІДГУКИ ============ -->
     <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
-      <p class="section-index mono">04</p>
+      <p class="section-index mono">05</p>
       <h2 class="section-title" id="reviews-title" data-split data-skew data-i18n="reviews.title">Відгуки</h2>
 
       <figure class="review">
@@ -311,7 +355,7 @@
 
     <!-- ============ 5. КОНТАКТИ ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <p class="section-index mono">05 · <span data-i18n="contact.label">Контакти</span></p>
+      <p class="section-index mono">06 · <span data-i18n="contact.label">Контакти</span></p>
       <h2 class="contact-title" id="contact-title" data-split data-i18n="contact.cta">Давайте зробимо *щось круте*</h2>
       <p class="contact-lead" data-i18n="contact.lead">Напишіть мені — обговоримо ваш проєкт і я підкажу, з чого почати.</p>
 
@@ -356,7 +400,7 @@
   </main>
 
   <footer class="site-footer mono">
-    <span>© 2026 <span data-i18n="footer.name">Олексій</span></span>
+    <span>© <span data-year>2026</span> <span data-i18n="footer.name">Олексій</span></span>
     <a href="https://github.com/blessedrbls" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
     <a href="#top" class="footer-link" data-i18n="footer.top">Нагору ↑</a>
   </footer>

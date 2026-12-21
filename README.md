@@ -8,6 +8,10 @@ Personal portfolio of Oleksii, a web developer building websites, landing pages,
 
 ## Features
 
+- **Try it on your business.** A live stand on the home page: pick a type of business, type its name, and a website for it assembles on the spot, with its own palette, typeface, layout and code-drawn illustration. Place an order there and it flies into the owner's Telegram chat; accept it and the client sees the reply on the site. Everything runs in the browser and nothing is sent anywhere. The code (`tryit.js`) loads only when the section is near.
+
+![Interactive stand: a generated coffee shop website and the owner's Telegram chat](images/readme-try.jpg)
+
 - **Sphere guide.** One particle sphere (Three.js + custom GLSL shaders) stays behind the whole page and changes its mood (size, position, motion and glow) smoothly from section to section. It reacts to the cursor and bursts into particles as you leave the hero.
 - **Starfield journey.** A WebGL starfield moves with the page, and the stars streak into light trails the faster you scroll, while the sphere lags behind and catches up.
 - **Live demos.** Project cards open the real site or Mini App inside a phone or browser frame, so visitors can try it without leaving the page. Esc closes it and focus returns to the card.

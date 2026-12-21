@@ -124,6 +124,7 @@ const I18N = {
     'meta.title': 'Олексій — сайти та Telegram-боти для бізнесу',
     'skip': 'Перейти до змісту',
     'nav.services': 'Послуги',
+    'nav.try': 'Спробувати',
     'nav.work': 'Роботи',
     'nav.process': 'Процес',
     'nav.contact': 'Контакти',
@@ -134,6 +135,7 @@ const I18N = {
     'hero.title': 'Сайти та *Telegram-боти* для бізнесу',
     'hero.lead': 'Швидкі сайти, лендінги, боти та Mini Apps, які приводять клієнтів і економлять ваш час.',
     'hero.cta': 'Обговорити проєкт',
+    'hero.try': 'Приміряти на свій бізнес',
     'hero.status': 'Відкритий до нових проєктів',
     'hero.scroll': 'Гортай',
     'services.title': 'Що я роблю',
@@ -146,6 +148,17 @@ const I18N = {
     'services.3.title': 'Telegram Mini Apps',
     'services.3.text': 'Повноцінні застосунки всередині Telegram: каталог, кошик і замовлення без встановлення окремої програми.',
     'services.3.tags': 'Меню · Кошик · Замовлення',
+    'try.title': 'Приміряйте на себе',
+    'try.lead': 'Впишіть назву свого бізнесу, зробіть замовлення на сайті й прийміть його в Telegram.',
+    'try.label': 'Мій бізнес називається',
+    'try.cta': 'Хочу таке для себе',
+    'try.kind': 'Тип бізнесу',
+    'try.site': 'Сайт вашого бізнесу',
+    'try.phone': 'Telegram власника',
+    'try.1': 'Клієнт замовляє на сайті',
+    'try.2': 'Ви приймаєте в Telegram',
+    'try.3': 'Клієнт бачить відповідь',
+    'try.note': 'Це демо: назва й замовлення нікуди не надсилаються.',
     'work.title': 'Роботи',
     'work.hint': 'Гортай убік →',
     'work.prev': 'Попередній проєкт',
@@ -155,7 +168,7 @@ const I18N = {
     'work.code': 'Код',
     'process.title': 'Як я працюю',
     'process.1.title': 'Обговорюємо задачу',
-    'process.1.text': 'Коротко созвонюємось або пишемо в Telegram: цілі, аудиторія, приклади, бюджет і терміни.',
+    'process.1.text': 'Коротко зідзвонюємось або пишемо в Telegram: цілі, аудиторія, приклади, бюджет і терміни.',
     'process.2.title': 'Показую дизайн і демо',
     'process.2.text': 'Збираю дизайн і робочий прототип, щоб ви побачили результат ще до основної розробки.',
     'process.3.title': 'Розробка і правки',
@@ -183,6 +196,7 @@ const I18N = {
     'meta.title': 'Oleksii — websites & Telegram bots for business',
     'skip': 'Skip to content',
     'nav.services': 'Services',
+    'nav.try': 'Try it',
     'nav.work': 'Work',
     'nav.process': 'Process',
     'nav.contact': 'Contact',
@@ -192,6 +206,7 @@ const I18N = {
     'hero.title': 'Websites & *Telegram bots* for business',
     'hero.lead': 'Fast websites, landing pages, bots and Mini Apps that bring you clients and save your time.',
     'hero.cta': 'Start a project',
+    'hero.try': 'Try it on your business',
     'hero.status': 'Open for new projects',
     'hero.scroll': 'Scroll',
     'services.title': 'What I do',
@@ -204,6 +219,17 @@ const I18N = {
     'services.3.title': 'Telegram Mini Apps',
     'services.3.text': 'Full apps inside Telegram: catalogue, cart and orders without installing anything.',
     'services.3.tags': 'Menu · Cart · Orders',
+    'try.title': 'Try it on',
+    'try.lead': 'Type your business name, place an order on the site and accept it in Telegram.',
+    'try.label': 'My business is called',
+    'try.cta': 'I want this for my business',
+    'try.kind': 'Type of business',
+    'try.site': 'Your business website',
+    'try.phone': 'The owner’s Telegram',
+    'try.1': 'A client orders on the site',
+    'try.2': 'You accept it in Telegram',
+    'try.3': 'The client sees your reply',
+    'try.note': 'This is a demo: the name and orders are not sent anywhere.',
     'work.title': 'Work',
     'work.hint': 'Swipe sideways →',
     'work.prev': 'Previous project',
@@ -221,7 +247,7 @@ const I18N = {
     'process.4.title': 'Launch & support',
     'process.4.text': 'I publish the project, help with the domain and hosting, show you how to use everything and stay in touch.',
     'reviews.title': 'Reviews',
-    'reviews.1.text': 'Oleksii built us a great website. I shared the idea, he came up with the concept himself, and voilà, the site was ready. Working with Oleksii was easy: he was always in touch, answered every question and helped whenever we needed it. I recommend him 😉',
+    'reviews.1.text': 'Oleksii built us a great website. He pitched the idea, proposed the concept himself, and voilà, the site was ready. Working with Oleksii was easy: he was always in touch, answered every question and helped whenever we needed it. I recommend him 😉',
     'reviews.1.name': 'Ruslana',
     'reviews.1.role': 'Little Party Studio · balloon studio, Kyiv',
     'reviews.1.note': 'Translated from Ukrainian',
@@ -329,6 +355,23 @@ function applyLang(lang) {
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang)));
   try { localStorage.setItem('lang', currentLang); } catch (e) { /* приватний режим */ }
   if (ghData) renderGithub(); // підписи активності GitHub — мовою сайту
+  tryApi?.setLang(currentLang);
+  $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+}
+
+// «Приміряйте на себе»: код і шрифти стенда вантажимо, лише коли до нього вже недалеко
+let tryApi = null;
+function initTryIt() {
+  tryApi = null;
+  const root = $('#try');
+  if (!root) return;
+  const load = () => import('./tryit.js?v=66').then((m) => {
+    if (!root.isConnected) return;
+    tryApi = m.initTry(root, currentLang);
+  }).catch(() => { root.hidden = true; refreshScroll(); });
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '150% 0px' });
+  io.observe(root);
 }
 
 function initLangSwitch() {
@@ -578,6 +621,13 @@ function initScrollFx() {
         .from(review, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0)
         .from('.review-mark', { yPercent: -60, opacity: 0, rotate: -12, duration: 1, ease: 'back.out(2)' }, 0.2)
         .from(['.review-text', '.review-foot'], { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.12 }, 0.3);
+    }
+
+    // Стенд: сайт і телефон з'їжджаються з двох боків
+    if ($('.try-stage')) {
+      gsap.timeline({ scrollTrigger: { trigger: '.try-stage', start: 'top 85%', once: true } })
+        .from('.try-browser', { y: 90, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0)
+        .from('.try-phone', { y: 150, opacity: 0, duration: 1.2, ease: 'expo.out', clearProps: 'transform' }, 0.15);
     }
 
     // 3) Заголовки розділів з'являються по літерах
@@ -1507,6 +1557,8 @@ async function initHero3D() {
       mood({ x: halfW * 0.56, y: -halfH * 0.02, s: Math.min(0.75, halfH * 0.4), amp: 0.34, freq: 1.0, spread: 0.1, flow: 0.7, glow: 0.05, spin: 0.05, dim: 0.85 }),
       // «Що я роблю»: маленька, дрібна жвава брижа, крутиться швидше — енергія (праворуч від заголовка)
       mood({ x: halfW * 0.62, y: halfH * 0.64, s: Math.min(0.3, halfH * 0.16), amp: 0.18, freq: 3.2, spread: 0.04, flow: 1.8, glow: 0.12, spin: 0.35, dim: 0.6 }),
+      // «Приміряйте на себе»: велика, визирає з-за стенда й світиться кольором обраної ніші
+      mood({ x: halfW * 0.5, y: halfH * 0.34, s: Math.min(0.95, halfH * 0.5), amp: 0.24, freq: 1.4, spread: 0.07, flow: 1.0, glow: 0.2, spin: 0.12, dim: 0.95 }),
       // Сфера ніколи не розтягується (інакше виглядає як розтягнута картинка) — характер дає лише поверхня.
       // «Роботи»: невелика, великі повільні хвилі, ніби переливається — потік (між заголовком і стрілками)
       mood({ x: halfW * 0.12, y: halfH * 0.6, s: Math.min(0.3, halfH * 0.16), amp: 0.3, freq: 1.2, spread: 0.05, flow: 1.6, glow: 0.12, spin: 0.08, dim: 0.75 }),
@@ -1517,6 +1569,7 @@ async function initHero3D() {
     ] : [
       mood({ x: 0, y: halfH * 0.1,  s: halfW * 0.7,  amp: 0.42, freq: 1.0, spread: 0.16, flow: 0.7, spin: 0.05, dim: 0.45 }),
       mood({ x: 0, y: halfH * 0.55, s: halfW * 0.32, amp: 0.18, freq: 3.2, spread: 0.04, flow: 1.8, glow: 0.15, spin: 0.35, dim: 0.6 }),
+      mood({ x: halfW * 0.4, y: halfH * 0.3, s: halfW * 0.8, amp: 0.24, freq: 1.4, spread: 0.07, flow: 1.0, glow: 0.2, spin: 0.12, dim: 0.5 }),
       mood({ x: 0, y: halfH * 0.58, s: halfW * 0.3,  amp: 0.3, freq: 1.2, spread: 0.05, flow: 1.6, glow: 0.12, spin: 0.08, dim: 0.5 }),
       mood({ x: 0, y: 0,            s: halfW * 0.5,  amp: 0.12, freq: 2.6, spread: 0.03, flow: 0.6, spin: 0.06, dim: 0.35 }),
       mood({ x: 0, y: -halfH * 0.35, s: halfW * 0.72, amp: 0.3, freq: 1.5, spread: 0.08, flow: 1.1, glow: 0.3, spin: 0.15, dim: 0.6 }),
@@ -1572,7 +1625,7 @@ async function initHero3D() {
   // (пізніше, ніж з'являється блок, — щоб фігура не мінялась, поки дочитуєш попередній)
   const stageSections = () => (PAGE === 'case'
     ? ['.case-cover', '#s-flow', '#s-details', '#s-gallery', '.case-next']
-    : ['.statement', '#services', '#work', '#process', '#contact']);
+    : ['.statement', '#services', '#try', '#work', '#process', '#contact']);
   let stops = [];
   const measure = () => {
     const H = window.innerHeight;
@@ -1920,6 +1973,7 @@ function teardownPage() {
   window.ScrollTrigger?.getAll().forEach((t) => t.kill());
   heroScroll.p = 0;
   eggCelebrate = null;
+  tryApi = null;
   setSkew = null;
   html.classList.remove('fx', 'reveal-fallback', 'preview-open', 'lang-fade');
 }
@@ -2425,6 +2479,7 @@ function initHomeContent(swapped = false) {
   initMagnetic();
   initScrollMotionPage();
   initGithub();
+  initTryIt();
 
   const start = () => {
     revealHero();
